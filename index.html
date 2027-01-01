@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oficjalna strona serwera Ziemia 2.0</title>
 
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
     <meta name="theme-color" content="#53fc18">
     <meta name="description" content="Automatyczne wycinanie shotów w Full HD 1080p z Kicka i Twitcha, bezstratne zrzuty ekranu PNG, ostre GIF-y HD oraz archiwum nagrań na Discordzie ZIEMIA 2.0.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Oficjalna strona serwera Ziemia 2.0">
     <meta property="og:description" content="Wycinaj shoty 1080p z Kicka i Twitcha, twórz ostre GIF-y HD, przeszukuj bazę komendą /szukaj i rywalizuj w rankingu Hall of Fame!">
-    <meta property="og:image" content="logo.png">
+    <meta property="og:image" content="logo.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,7 +185,9 @@
         .nav-brand img {
             height: 34px;
             width: auto;
-            filter: drop-shadow(0 0 10px rgba(83, 252, 24, 0.35));
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            object-fit: cover;
         }
 
         .nav-brand span {
@@ -322,7 +324,7 @@
 
         .logo-wrapper {
             width: 100%;
-            max-width: 520px;
+            max-width: 640px;
             margin: 0 auto 20px;
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -333,11 +335,13 @@
 
         .logo-wrapper img {
             width: 100%;
-            max-width: 520px;
+            max-width: 640px;
             height: auto;
             display: block;
             margin: 0 auto;
-            filter: drop-shadow(0 12px 36px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 38px rgba(83, 252, 24, 0.22));
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(145, 70, 255, 0.2), 0 0 28px rgba(83, 252, 24, 0.16);
         }
 
         /* ODTWARZACZ WIDEO INTRO */
@@ -1929,7 +1933,7 @@
     <nav class="sticky-nav">
         <div class="nav-inner">
             <a href="#top" class="nav-brand">
-                <img src="logo.png" alt="Ziemia 2.0" onerror="this.style.display='none'">
+                <img src="logo.jpg" alt="Ziemia 2.0" onerror="this.style.display='none'">
                 <div>ZIEMIA <span>2.0</span></div>
             </a>
             <div class="nav-links">
@@ -1964,12 +1968,12 @@
         <!-- HERO -->
         <header class="hero">
             <div class="logo-wrapper" id="heroLogoWrapper">
-                <img src="logo.png" alt="ZIEMIA 2.0 Logo" onerror="this.style.display='none'">
+                <img src="logo.jpg" alt="ZIEMIA 2.0 Logo" onerror="this.style.display='none'">
             </div>
 
             <!-- ODTWARZACZ FILMIKU INTRO -->
             <div class="intro-video-box" id="introVideoBox">
-                <video id="introVideoPlayer" src="intro.mp4" autoplay loop muted playsinline></video>
+                <video id="introVideoPlayer" src="intro.mp4?v=2" autoplay loop muted playsinline></video>
                 <div class="video-controls-overlay">
                     <button class="video-ctrl-btn" id="videoSoundBtn" onclick="toggleIntroSound()">
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
@@ -2061,7 +2065,7 @@
                 <div class="mockup-grid">
                     <!-- Lewa kolumna: autentyczna wiadomość Discorda -->
                     <div class="discord-message">
-                        <img class="d-bot-avatar" src="logo.png" alt="Kik-Bot" onerror="this.style.display='none'">
+                        <img class="d-bot-avatar" src="logo.jpg" alt="Kik-Bot" onerror="this.style.display='none'">
                         <div class="d-message-body">
                             <div class="d-message-header">
                                 <span class="d-bot-name">Kik-Bot</span>
