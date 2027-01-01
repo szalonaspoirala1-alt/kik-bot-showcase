@@ -1082,28 +1082,39 @@
         .d-btn-gray:hover { background: var(--discord-gray-hover); }
 
         /* Prawa kolumna: Podgląd wyciętego shota 16:9 */
+        .shot-preview-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         .shot-preview-frame {
             position: relative;
             aspect-ratio: 16 / 9;
             border-radius: var(--radius-md);
             overflow: hidden;
-            background:
-                radial-gradient(circle at 25% 25%, rgba(83, 252, 24, 0.22), transparent 55%),
-                radial-gradient(circle at 80% 75%, rgba(145, 70, 255, 0.28), transparent 55%),
-                linear-gradient(135deg, #0b1017 0%, #151a26 50%, #0d1118 100%);
+            background: #000000;
             border: 1px solid rgba(255, 255, 255, 0.12);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 14px;
+            padding: 0;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
         }
 
+        .shot-preview-frame video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
         .shot-preview-top {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 4;
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 8px;
+            pointer-events: none;
         }
 
         .shot-live-badge {
@@ -1130,51 +1141,20 @@
             animation: pulse 1.8s infinite;
         }
 
-        .shot-watermark {
-            font-family: var(--font-display);
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: rgba(255, 255, 255, 0.65);
-            background: rgba(8, 11, 16, 0.55);
-            padding: 4px 9px;
-            border-radius: 6px;
+        .shot-preview-meta-bar {
+            background: rgba(10, 13, 19, 0.86);
             border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .shot-preview-center {
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
             display: flex;
             flex-direction: column;
-            align-items: center;
             gap: 8px;
-            margin: auto 0;
-        }
-
-        .shot-play-circle {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: rgba(83, 252, 24, 0.16);
-            border: 1.5px solid rgba(83, 252, 24, 0.65);
-            color: var(--kick-green);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 28px rgba(83, 252, 24, 0.25);
-            backdrop-filter: blur(6px);
-        }
-
-        .shot-play-circle .icon {
-            width: 22px;
-            height: 22px;
-            margin-left: 2px;
         }
 
         .shot-preview-caption {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 500;
-            color: rgba(241, 245, 249, 0.85);
-            text-align: center;
+            color: var(--text-secondary);
         }
 
         .shot-timeline-wrap {
@@ -2278,25 +2258,24 @@
                         </div>
                     </div>
 
-                    <!-- Prawa kolumna: stylizowany podgląd shota 16:9 -->
-                    <div class="shot-preview-frame">
-                        <div class="shot-preview-top">
-                            <span class="shot-live-badge"><span class="dot"></span> 1080p • 60 FPS</span>
-                            <span class="shot-watermark">ZIEMIA 2.0</span>
-                        </div>
-                        <div class="shot-preview-center">
-                            <div class="shot-play-circle">
-                                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <!-- Prawa kolumna: prawdziwy podgląd wyciętego shota 16:9 -->
+                    <div class="shot-preview-col">
+                        <div class="shot-preview-frame">
+                            <div class="shot-preview-top">
+                                <span class="shot-live-badge"><span class="dot"></span> 1080p • Full HD</span>
                             </div>
+                            <video id="shotDemoPlayer" src="shot-demo.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
+                        </div>
+                        <div class="shot-preview-meta-bar">
                             <span class="shot-preview-caption" id="shot-preview-label">Podgląd wyciętego shota</span>
-                        </div>
-                        <div class="shot-timeline-wrap">
-                            <div class="shot-timeline-track">
-                                <div class="shot-timeline-fill" id="shot-timeline-fill"></div>
-                            </div>
-                            <div class="shot-timeline-labels">
-                                <span id="shot-time-start">00:00</span>
-                                <span id="shot-time-end">00:30</span>
+                            <div class="shot-timeline-wrap">
+                                <div class="shot-timeline-track">
+                                    <div class="shot-timeline-fill" id="shot-timeline-fill"></div>
+                                </div>
+                                <div class="shot-timeline-labels">
+                                    <span id="shot-time-start">00:00</span>
+                                    <span id="shot-time-end">00:30</span>
+                                </div>
                             </div>
                         </div>
                     </div>
