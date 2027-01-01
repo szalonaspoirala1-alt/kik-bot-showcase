@@ -102,6 +102,11 @@
             font-family: inherit;
         }
 
+        button, .feature-cmd, .btn-discord, .nav-cta {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
         code {
             display: inline-block;
             font-family: var(--font-mono);
@@ -348,7 +353,8 @@
         .intro-video-box {
             display: none;
             position: relative;
-            max-width: 760px;
+            max-width: 780px;
+            aspect-ratio: 16 / 9;
             margin: 0 auto 24px;
             border-radius: var(--radius-lg);
             overflow: hidden;
@@ -363,10 +369,10 @@
 
         .intro-video-box video {
             width: 100%;
-            height: auto;
+            height: 100%;
             display: block;
-            max-height: 430px;
             object-fit: cover;
+            transform: scale(1.16);
         }
 
         .video-controls-overlay {
@@ -1973,7 +1979,7 @@
 
             <!-- ODTWARZACZ FILMIKU INTRO -->
             <div class="intro-video-box" id="introVideoBox">
-                <video id="introVideoPlayer" src="intro.mp4?v=2" autoplay loop muted playsinline></video>
+                <video id="introVideoPlayer" src="intro.mp4?v=2" poster="logo.jpg" autoplay loop muted playsinline></video>
                 <div class="video-controls-overlay">
                     <button class="video-ctrl-btn" id="videoSoundBtn" onclick="toggleIntroSound()">
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
@@ -2370,13 +2376,16 @@
         function initIntroVideoPlayer() {
             const box = document.getElementById("introVideoBox");
             const player = document.getElementById("introVideoPlayer");
+            const logoWrap = document.getElementById("heroLogoWrapper");
             if (!box || !player) return;
 
             player.addEventListener("loadeddata", () => {
                 box.classList.add("active");
+                if (logoWrap) logoWrap.style.display = "none";
             });
 
             player.addEventListener("error", () => {
+                if (logoWrap) logoWrap.style.display = "";
                 // Jeśli brak pliku intro.mp4 lokalnie, czekamy na ewentualny link z INTRO_VIDEO_URL
             });
         }
@@ -2385,6 +2394,7 @@
             if (!url) return;
             const box = document.getElementById("introVideoBox");
             const player = document.getElementById("introVideoPlayer");
+            const logoWrap = document.getElementById("heroLogoWrapper");
             if (!box || !player) return;
             if (player.getAttribute("data-remote-loaded") === url) return;
 
@@ -2393,6 +2403,7 @@
             player.load();
             player.play().catch(() => {});
             box.classList.add("active");
+            if (logoWrap) logoWrap.style.display = "none";
         }
 
         function toggleIntroSound() {
